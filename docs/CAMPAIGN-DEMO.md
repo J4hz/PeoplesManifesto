@@ -26,5 +26,21 @@ Same stack (Laravel 12, Blade, Alpine only where needed), same palette and fonts
 ## Steps
 
 1. Done: clone, backup, notes.
-2. In progress: main page design on a canvas for approval. Nothing else is built until it is approved. Change after review: the office website after the win is its own demo, separate from the office backend.
-3. Next: campaign site, campaign backend, election day, payouts, USSD, carry-over into the office app, tests, push the `campaign-demo` branch, the developer prompt for running it on the laptop.
+2. Done: main page designed on a canvas and approved. The office website after the win became its own demo, separate from the office backend.
+3. Done: data layer (`database/migrations/2026_12_02_000010_create_campaign_tables.php`, models in `app/Models`, logic in `app/Campaign` and `app/Payments`) and the sample seed (`CampaignDemoSeeder`).
+4. Done: main page at `/demo`, campaign site at `/c/{campaign}`, campaign backend at `/campaign`, agent app at `/agent`, verification room, supervisor review, live tally, evidence pack, payouts, handover, office site at `/o/{campaign}`, phone simulator at `/demo/phone`, USSD, campaign SMS and Paystack webhooks. Routes are in `routes/campaign.php`.
+5. Done: 20 Pest tests in `tests/Feature/CampaignPlatformTest.php`. Full suite 155 passing. Style check passes.
+6. Done: pushed the `campaign-demo` branch.
+
+## How the parts fit
+
+* Issues come in through `IssueIntake` from the website, `SmsConversation` and `UssdMenu`. Each consent (office follow-up, WhatsApp group, campaign SMS) is asked and logged separately by `ConsentRecorder`. A number is kept on an issue only when the person said yes to something that needs it.
+* Election day: an agent's form goes in through `Verification::submit`, with automatic checks from `Figures::checks` (adds up, turnout, distance from the station). A verifier enters the figures again without seeing the agent's. A match releases the payout. A mismatch goes to the campaign manager, who settles it from the photo.
+* Payouts: `SendPayout` creates the M-Pesa recipient and starts a Paystack transfer. Only queued or failed payouts are sent, and one form can have only one payout, so nothing is paid twice. `PaystackEvents` marks it paid when the signed webhook arrives.
+* Handover: `Handover` turns consented issues into reports in the office's ward under the resident's own account. Everything else stays with the campaign.
+
+## Left for a real campaign
+
+* Real USSD code and short code from Africa's Talking, and a Paystack business account approved for transfers.
+* The campaign's registered name, ODPC registration number and contact on its privacy page (marked TODO).
+* Candidate photo and the real agenda.

@@ -4,6 +4,8 @@ A non-partisan civic platform for Kenyan wards. Residents raise issues in their 
 
 The pilot covers Ruiru constituency in Kiambu County. Wards, constituencies and counties are data, so new areas need no code changes.
 
+The same app also runs a candidate's campaign before the election: a campaign website where residents raise issues, a campaign backend, an agent web app for election day, a verification room with a live tally, agent payouts to M-Pesa through Paystack, and USSD and SMS through Africa's Talking. After a win, issues whose raisers agreed are carried over to the office. Open `/demo` for a guided tour with a sample candidate.
+
 Built with Laravel 12, Blade, PostgreSQL with pgvector, Redis, Horizon, Fortify, Africa's Talking and the Anthropic API. See `docs/PLAN.md` for the structure and `docs/DECISIONS.md` for the choices made along the way.
 
 ## Run it locally with Sail
@@ -41,6 +43,29 @@ With no API keys set the app runs on local stand-ins: a keyword analyser instead
 | MCA for Kiuu | mca.kiuu@manifesto.test |
 | Staff for the MCA | clerk.kiuu@manifesto.test |
 | MP for Ruiru | mp.ruiru@manifesto.test |
+| Campaign manager, sample candidate Amina Wekesa | campaign@manifesto.test |
+| Verification desk | verifier@manifesto.test |
+| Hon. Amina Wekesa, office after the win | amina@manifesto.test |
+
+With `DEMO_MODE=true` the two-step code for these accounts is shown on the sign-in page, so no authenticator app is needed.
+
+Agents sign in at `/agent` with 0700 000 101 to 0700 000 110 (station agents) or 0700 000 121 and 122 (tally-centre agents). With `DEMO_MODE=true` the code is shown on screen.
+
+### The campaign demo
+
+Set `DEMO_MODE=true` in `.env`, run `migrate:fresh --seed`, and open `/demo`. It links to each part:
+
+| Part | Address |
+| --- | --- |
+| Campaign website | `/c/amina-wekesa` |
+| Campaign backend | `/campaign` |
+| Agent web app | `/agent` |
+| Verification room and live tally | `/campaign/verify`, `/campaign/tally` |
+| SMS and USSD phone simulator | `/demo/phone` |
+| Office website after the win | `/o/amina-wekesa` |
+| Office backend | `/dashboard`, signed in as amina@manifesto.test |
+
+The seed data shows every stage at once: issues and supporters from the campaign, election night part way through verification, and the office a few weeks after the swearing in.
 
 Demo residents use the numbers 0700 000 001 to 0700 000 030. Staff sign in at `/staff/login`.
 
@@ -80,6 +105,9 @@ Every value lives in `.env`. `.env.example` lists them all with comments.
 | `AT_USERNAME`, `AT_API_KEY`, `AT_SANDBOX` | Africa's Talking account. Use `sandbox` and `AT_SANDBOX=true` while testing. |
 | `AT_SHORT_CODE`, `AT_SENDER_ID` | The short code residents text, and the sender name for outgoing SMS. |
 | `AT_WEBHOOK_TOKEN` | Long random string. Africa's Talking does not sign callbacks, so this token in the callback URL is the check. |
+| `PAYSTACK_SECRET_KEY` | Paystack secret key for agent payouts and M-Pesa donations. Use a `sk_test_` key until the campaign's account is approved for transfers. Empty means a fake client: nothing is paid. |
+| `PAYSTACK_MPESA_BANK_CODE` | The bank code Paystack uses for M-Pesa recipients. `MPESA` unless Paystack says otherwise. |
+| `AGENT_PAYOUT_AMOUNT` | Shillings paid to an agent for each verified station form. |
 | `AT_WEBHOOK_IPS` | Optional comma separated list of Africa's Talking addresses to accept callbacks from. |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile on the sign-in and report forms. Missing keys fail closed in production. |
 | `SENTRY_LARAVEL_DSN` | Error reporting. Personal data is not sent. |
@@ -131,6 +159,8 @@ Render services do not share a disk, so set `PHOTOS_DISK=s3` with a private buck
 - Create a Turnstile widget for the domain and set its two keys.
 - Exclude `/webhooks/africastalking/*` from Bot Fight Mode so Africa's Talking can reach it.
 - In Africa's Talking, set the SMS callback URL to `https://your-domain/webhooks/africastalking/{AT_WEBHOOK_TOKEN}/sms`.
+- For a campaign's own codes, set its USSD callback to `https://your-domain/webhooks/africastalking/{AT_WEBHOOK_TOKEN}/ussd` and its short code callback to `.../campaign-sms`. The campaign is found from the code dialled or texted, so the codes stored on the campaign must match the ones issued.
+- In Paystack, set the webhook URL to `https://your-domain/webhooks/paystack`. Events are checked against the secret key's signature.
 
 ## Where things are
 

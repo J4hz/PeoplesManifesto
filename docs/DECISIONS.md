@@ -80,3 +80,14 @@ One line of reasoning for each choice made without asking.
 * Horizon is gated to admins in every environment, local included, because job payloads can carry report text.
 * Turnstile is skipped only when no secret is configured and the app is not in production. In production a missing secret fails closed.
 * Photos are re-encoded with GD, which drops all EXIF data including GPS, after applying the EXIF rotation. Stored on the private disk and served through an authorised route.
+
+## Campaign platform
+
+* Campaign data lives in its own tables, joined to the office side only through the handover, so it can be deleted after the petition period without touching office records.
+* Agents sign in with phone number and SMS code on their own guard. Unknown numbers get the same answer as known ones so the page cannot list agents.
+* The verification room never receives the agent's figures. Independence of the second entry is the point of it.
+* Payouts are released by verification, not by the agent, and marked paid only by Paystack's signed webhook.
+* The agent app is a web page, not an installed app. Forms sent with no network wait in the browser's storage and send when it is back.
+* USSD needs no session table because Africa's Talking sends the full path of answers on each request.
+* Inline styles are blocked by the CSP, so result bars are `<progress>` elements.
+* The campaign demo pages are in English only for now. The resident and office pages keep both languages.
