@@ -2,6 +2,16 @@
     <section class="card stack">
         <h1>{{ __('leader.auth.login_title') }}</h1>
         <p class="muted">{{ __('leader.auth.login_intro') }}</p>
+        @if (config('civic.demo.enabled'))
+            <div class="notice notice-warn small">
+                Demo accounts, password <strong>password</strong>:
+                campaign@manifesto.test (campaign manager),
+                verifier@manifesto.test (verification room),
+                amina@manifesto.test (office after the win),
+                mca.kiuu@manifesto.test (MCA, Kiuu ward),
+                admin@manifesto.test (platform admin).
+            </div>
+        @endif
         <form method="POST" action="{{ route('login') }}" class="stack" novalidate>
             @csrf
             <div class="field">

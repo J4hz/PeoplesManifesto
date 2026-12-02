@@ -2,6 +2,7 @@
 
 namespace App\Campaign;
 
+use App\Jobs\SendSms;
 use App\Models\Campaign;
 
 /**
@@ -76,7 +77,7 @@ class UssdMenu
             return $this->con("Join a WhatsApp group of residents on this issue?\n1. Yes\n2. No");
         }
 
-        $this->intake->raise($campaign, [
+        $issue = $this->intake->raise($campaign, [
             'category' => $topic,
             'centre' => $centre,
             'body' => mb_substr($body, 0, 500),
@@ -85,7 +86,12 @@ class UssdMenu
             'join_group' => $answers[4] === '1',
         ], 'ussd');
 
-        $group = $answers[4] === '1' ? ' We will text you the group link.' : '';
+        // A USSD screen cannot hold a link, so it follows by SMS.
+        $group = '';
+        if ($issue->join_group && ($found = $this->intake->groupFor($issue))) {
+            SendSms::dispatch($phone, 'Join the '.$campaign->candidate_name.' residents group on this issue: '.$found->invite_url.' Text STOP to '.$campaign->sms_shortcode.' at any time.');
+            $group = ' We will text you the group link.';
+        }
 
         return $this->end('Thank you. Your issue is recorded.'.$group.' Text STOP to '.$campaign->sms_shortcode.' at any time.');
     }

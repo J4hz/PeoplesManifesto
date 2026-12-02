@@ -22,6 +22,7 @@ use Laravel\Fortify\Events\RecoveryCodesGenerated;
 use Laravel\Fortify\Events\TwoFactorAuthenticationConfirmed;
 use Laravel\Fortify\Events\TwoFactorAuthenticationDisabled;
 use Laravel\Fortify\Fortify;
+use PragmaRX\Google2FA\Google2FA;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -37,7 +38,9 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 
         Fortify::loginView(fn () => view('staff.auth.login'));
-        Fortify::twoFactorChallengeView(fn () => view('staff.auth.two-factor-challenge'));
+        Fortify::twoFactorChallengeView(fn (Request $request) => view('staff.auth.two-factor-challenge', [
+            'demoCode' => self::demoTwoFactorCode($request),
+        ]));
         Fortify::requestPasswordResetLinkView(fn () => view('staff.auth.forgot-password'));
         Fortify::resetPasswordView(fn (Request $request) => view('staff.auth.reset-password', ['request' => $request]));
         Fortify::confirmPasswordView(fn () => view('staff.auth.confirm-password'));
@@ -84,5 +87,24 @@ class FortifyServiceProvider extends ServiceProvider
         Event::listen(TwoFactorAuthenticationConfirmed::class, fn ($e) => app(AuditLogger::class)->record('account.two_factor_confirmed', $e->user, actor: $e->user));
         Event::listen(TwoFactorAuthenticationDisabled::class, fn ($e) => app(AuditLogger::class)->record('account.two_factor_disabled', $e->user, actor: $e->user));
         Event::listen(RecoveryCodesGenerated::class, fn ($e) => app(AuditLogger::class)->record('account.recovery_codes_generated', $e->user, actor: $e->user));
+    }
+
+    /**
+     * On a demo site the seeded accounts share a known authenticator secret, so
+     * the current code can be shown instead of asking visitors to set up an app.
+     * Real accounts never get here: demo mode refuses to run in production.
+     */
+    private static function demoTwoFactorCode(Request $request): ?string
+    {
+        if (! config('civic.demo.enabled')) {
+            return null;
+        }
+
+        $user = User::find($request->session()->get('login.id'));
+        if ($user === null || ! str_ends_with($user->email, '@manifesto.test') || $user->two_factor_secret === null) {
+            return null;
+        }
+
+        return app(Google2FA::class)->getCurrentOtp(decrypt($user->two_factor_secret));
     }
 }

@@ -14,8 +14,13 @@ class InboundSmsRequest extends FormRequest
 {
     public function authorize(): bool
     {
+        return self::fromAfricasTalking($this);
+    }
+
+    public static function fromAfricasTalking(FormRequest $request): bool
+    {
         $expected = (string) config('services.africastalking.webhook_token');
-        $given = (string) $this->route('token');
+        $given = (string) $request->route('token');
 
         if (strlen($expected) < 24 || ! hash_equals($expected, $given)) {
             return false;
@@ -23,7 +28,7 @@ class InboundSmsRequest extends FormRequest
 
         $ips = config('services.africastalking.webhook_ips');
 
-        return $ips === [] || IpUtils::checkIp((string) $this->ip(), $ips);
+        return $ips === [] || IpUtils::checkIp((string) $request->ip(), $ips);
     }
 
     public function rules(): array

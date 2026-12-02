@@ -19,7 +19,9 @@ class SecurityHeaders
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'DENY');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $response->headers->set('Permissions-Policy', 'geolocation=(), microphone=(), camera=(), payment=(), usb=()');
+        // The agent app reads the phone's location at check-in and when a form is photographed.
+        $geo = $request->is('agent', 'agent/*') ? 'geolocation=(self)' : 'geolocation=()';
+        $response->headers->set('Permissions-Policy', $geo.', microphone=(), camera=(), payment=(), usb=()');
         $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
 
         if ($request->isSecure() || app()->isProduction()) {

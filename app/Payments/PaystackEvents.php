@@ -3,6 +3,7 @@
 namespace App\Payments;
 
 use App\Jobs\SendPayout;
+use App\Models\Donation;
 use App\Models\Payout;
 use App\Services\AuditLogger;
 
@@ -28,6 +29,12 @@ class PaystackEvents
      */
     public function handle(array $event): void
     {
+        if (($event['event'] ?? null) === 'charge.success') {
+            Donation::where('reference', data_get($event, 'data.reference'))->where('status', 'pending')->update(['status' => 'paid']);
+
+            return;
+        }
+
         $reference = data_get($event, 'data.reference');
         $payout = is_string($reference) ? Payout::where('reference', $reference)->first() : null;
 

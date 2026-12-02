@@ -29,7 +29,6 @@ class ConsentRecorder
             'channel' => $channel,
             'wording_version' => config('campaign.consent_version'),
             'status' => $status,
-            'created_at' => now(),
         ]);
     }
 

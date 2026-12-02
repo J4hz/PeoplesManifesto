@@ -23,4 +23,9 @@ class FakePaystackClient implements PaystackClient
     {
         return ['transfer_code' => 'TRF_demo_'.substr(hash('sha256', $reference), 0, 10), 'status' => 'pending'];
     }
+
+    public function chargeMpesa(string $phone, int $amount, string $reference): void
+    {
+        // Nothing to send. The donation stays pending, as it would until Paystack confirms.
+    }
 }

@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Actions\PostClusterUpdate;
+use App\Actions\RecordRating;
 use App\Campaign\ConsentRecorder;
 use App\Campaign\Figures;
 use App\Campaign\Handover;
@@ -15,6 +17,7 @@ use App\Models\CampaignMessage;
 use App\Models\CampaignPerson;
 use App\Models\Donation;
 use App\Models\Incident;
+use App\Models\IssueCluster;
 use App\Models\Leader;
 use App\Models\Office;
 use App\Models\Payout;
@@ -23,6 +26,7 @@ use App\Models\ResultForm;
 use App\Models\TallyReadout;
 use App\Models\User;
 use App\Models\Ward;
+use App\Services\ClusterRanker;
 use App\Services\IdentityHasher;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
@@ -76,7 +80,56 @@ class CampaignDemoSeeder extends Seeder
         // The office after the win: carry over the issues raised so far, then add
         // a few later ones so the "carry over" button still has work to show.
         app(Handover::class)->run($campaign, User::where('email', 'campaign@manifesto.test')->first());
+        $this->officeWork($ward);
         $this->raise($campaign, $issues['later'], 1);
+    }
+
+    /**
+     * The first weeks in office: two updates and one fix the residents rated.
+     */
+    private function officeWork(Ward $ward): void
+    {
+        $amina = User::where('email', 'amina@manifesto.test')->first();
+        $post = app(PostClusterUpdate::class);
+        $clusters = IssueCluster::where('ward_id', $ward->id)->get();
+
+        if ($water = $clusters->firstWhere('category', 'water')) {
+            $post->handle($amina, $water, [
+                'status' => IssueCluster::STATUS_IN_PROGRESS,
+                'message' => 'Pipe laying from Kijani Centre to Mlimani started this week. Bowsers will serve Mlimani and Bondeni every Tuesday and Friday until it is connected.',
+                'expected_completion_on' => now()->addWeeks(5)->toDateString(),
+                'notify_reporters' => true,
+            ], null);
+        }
+
+        if ($health = $clusters->firstWhere('category', 'health')) {
+            $post->handle($amina, $health, [
+                'status' => IssueCluster::STATUS_DONE,
+                'message' => 'The county delivered malaria drugs to Kijani dispensary on Monday. The stock report will be read at the ward office every month.',
+                'notify_reporters' => true,
+            ], null);
+
+            $rate = app(RecordRating::class);
+            foreach ($health->refresh()->reporters() as $i => $resident) {
+                $rate->handle($resident, $health, [
+                    'verdict' => 'fixed',
+                    'stars' => 5 - $i % 2,
+                    'praise_tags' => ['fast_response', 'kept_us_updated'],
+                    'thanks' => $i === 0 ? 'Asante, the dispensary had the drugs the same week.' : null,
+                ], 'app');
+            }
+        }
+
+        if ($roads = $clusters->firstWhere('category', 'roads')) {
+            $post->handle($amina, $roads, [
+                'status' => IssueCluster::STATUS_ACKNOWLEDGED,
+                'message' => 'The Soko Mpya school road is on the county roads list for next year. I will share the contractor dates here once they are signed.',
+                'notify_reporters' => true,
+            ], null);
+        }
+
+        $ranker = app(ClusterRanker::class);
+        IssueCluster::where('ward_id', $ward->id)->get()->each(fn (IssueCluster $cluster) => $ranker->recalculate($cluster));
     }
 
     private function ward(): Ward
@@ -112,9 +165,9 @@ class CampaignDemoSeeder extends Seeder
                 ['category' => 'markets', 'title' => 'Lights and toilets at Soko Mpya market', 'summary' => 'Two floodlights and a public toilet block, run by the traders\' group.', 'status' => 'not_started', 'progress' => 'Waiting for the county markets budget.'],
                 ['category' => 'schools', 'title' => 'Fair ward bursaries', 'summary' => 'Publish every bursary list with the amount per school, and take applications by SMS.', 'status' => 'done', 'progress' => 'The first list was published at the ward office and online.'],
             ],
-            'sms_shortcode' => '22384',
+            'sms_shortcode' => '40XXX',
             'sms_keyword' => 'AMINA',
-            'ussd_code' => '*384*27#',
+            'ussd_code' => '*XXX#',
             'election_on' => '2027-08-10',
         ]);
     }
@@ -290,8 +343,8 @@ class CampaignDemoSeeder extends Seeder
     {
         $user = User::where('email', 'campaign@manifesto.test')->first();
         foreach ([
-            [21, 'all', 'Amina meets Mlimani residents at the stage on Saturday at 10am to talk about water. Text STOP to 22384 to stop these messages.'],
-            [6, 'Soko Mpya Primary School', 'Traders\' meeting with Amina at Soko Mpya market, Wednesday 4pm. Text STOP to 22384 to stop these messages.'],
+            [21, 'all', 'Amina meets Mlimani residents at the stage on Saturday at 10am to talk about water. Text STOP to 40XXX to stop these messages.'],
+            [6, 'Soko Mpya Primary School', 'Traders\' meeting with Amina at Soko Mpya market, Wednesday 4pm. Text STOP to 40XXX to stop these messages.'],
         ] as [$days, $audience, $body]) {
             Carbon::setTestNow(now()->subDays($days));
             CampaignMessage::create([

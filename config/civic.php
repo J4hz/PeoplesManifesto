@@ -101,7 +101,8 @@ return [
     */
     'demo' => [
         'enabled' => (bool) env('DEMO_MODE', false),
-        'staff_password' => env('DEMO_STAFF_PASSWORD', 'password'),
+        // An empty value in .env counts as unset, so a copied .env.example still signs in with "password".
+        'staff_password' => env('DEMO_STAFF_PASSWORD') ?: 'password',
     ],
 
     'operator' => [

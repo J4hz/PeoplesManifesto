@@ -24,6 +24,8 @@ class StaffHomeRedirect implements LoginResponse, TwoFactorLoginResponse
             $user === null => route('login'),
             $user->isAdmin() => route('admin'),
             $user->worksForLeader() => route('dashboard'),
+            $user->isCampaignManager() => route('campaign.overview'),
+            $user->worksForCampaign() => route('campaign.verify'),
             default => route('staff.security'),
         };
     }

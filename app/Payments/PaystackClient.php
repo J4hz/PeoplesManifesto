@@ -15,4 +15,9 @@ interface PaystackClient
      * @return array{transfer_code: string, status: string}
      */
     public function transfer(string $recipient, int $amount, string $reference, string $reason): array;
+
+    /**
+     * Sends an M-Pesa payment prompt to the donor's phone. The result arrives by webhook.
+     */
+    public function chargeMpesa(string $phone, int $amount, string $reference): void;
 }

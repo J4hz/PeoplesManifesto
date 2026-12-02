@@ -49,6 +49,22 @@ class HttpPaystackClient implements PaystackClient
         return ['transfer_code' => $code, 'status' => (string) $response->json('data.status', 'pending')];
     }
 
+    public function chargeMpesa(string $phone, int $amount, string $reference): void
+    {
+        $response = $this->http()->post('/charge', [
+            // Paystack needs an email on every charge. Donors are not asked for one.
+            'email' => 'donor-'.substr(hash('sha256', $reference), 0, 12).'@donations.invalid',
+            'amount' => $amount * 100,
+            'currency' => config('services.paystack.currency'),
+            'reference' => $reference,
+            'mobile_money' => ['phone' => '+'.ltrim($phone, '+'), 'provider' => 'mpesa'],
+        ]);
+
+        if (! $response->successful()) {
+            throw new RuntimeException('Paystack refused the charge: '.$response->json('message', 'no message'));
+        }
+    }
+
     private function http(): PendingRequest
     {
         return Http::baseUrl((string) config('services.paystack.base_url'))

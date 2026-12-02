@@ -2,6 +2,9 @@
     <section class="card stack">
         <h1>{{ __('leader.auth.two_factor_title') }}</h1>
         <p>{{ __('leader.auth.two_factor_intro') }}</p>
+        @if ($demoCode ?? null)
+            <div class="notice notice-warn">Demo site: the current code for this demo account is {{ $demoCode }}. It changes every 30 seconds.</div>
+        @endif
         <form method="POST" action="{{ route('two-factor.login') }}" class="stack" novalidate>
             @csrf
             <div class="field">

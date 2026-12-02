@@ -92,3 +92,5 @@ Route::middleware(['auth:web', 'two-factor', 'can:admin'])->prefix('admin')->nam
 Route::post('/webhooks/africastalking/{token}/sms', [AfricasTalkingController::class, 'sms'])
     ->middleware('throttle:sms-inbound')
     ->name('webhooks.africastalking.sms');
+
+require __DIR__.'/campaign.php';
