@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Agent;
 use App\Models\Citizen;
 use App\Models\User;
 
@@ -23,6 +24,10 @@ return [
             'driver' => 'session',
             'provider' => 'citizens',
         ],
+        'agent' => [
+            'driver' => 'session',
+            'provider' => 'agents',
+        ],
     ],
 
     'providers' => [
@@ -33,6 +38,10 @@ return [
         'citizens' => [
             'driver' => 'eloquent',
             'model' => Citizen::class,
+        ],
+        'agents' => [
+            'driver' => 'eloquent',
+            'model' => Agent::class,
         ],
     ],
 

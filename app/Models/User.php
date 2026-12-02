@@ -20,7 +20,11 @@ class User extends Authenticatable
 
     public const ROLE_STAFF = 'staff';
 
-    protected $fillable = ['name', 'email', 'password', 'role', 'leader_id', 'is_active'];
+    public const ROLE_CAMPAIGN = 'campaign';
+
+    public const ROLE_VERIFIER = 'verifier';
+
+    protected $fillable = ['name', 'email', 'password', 'role', 'leader_id', 'campaign_id', 'is_active'];
 
     protected $hidden = ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'];
 
@@ -60,6 +64,27 @@ class User extends Authenticatable
     public function worksForLeader(): bool
     {
         return $this->isLeader() || $this->isStaff();
+    }
+
+    public function campaign(): BelongsTo
+    {
+        return $this->belongsTo(Campaign::class);
+    }
+
+    /**
+     * Campaign managers run the campaign backend and settle flagged forms.
+     */
+    public function isCampaignManager(): bool
+    {
+        return $this->role === self::ROLE_CAMPAIGN && $this->campaign_id !== null;
+    }
+
+    /**
+     * Verifiers only enter figures in the verification room.
+     */
+    public function worksForCampaign(): bool
+    {
+        return $this->isCampaignManager() || ($this->role === self::ROLE_VERIFIER && $this->campaign_id !== null);
     }
 
     public function hasConfirmedTwoFactor(): bool

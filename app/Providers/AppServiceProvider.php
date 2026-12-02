@@ -14,6 +14,8 @@ use App\Embeddings\Embedder;
 use App\Embeddings\HashingEmbedder;
 use App\Embeddings\VoyageEmbedder;
 use App\Models\Area;
+use App\Models\Campaign;
+use App\Models\CampaignMessage;
 use App\Models\Citizen;
 use App\Models\ClusterUpdate;
 use App\Models\Constituency;
@@ -21,10 +23,16 @@ use App\Models\County;
 use App\Models\IssueCluster;
 use App\Models\Leader;
 use App\Models\Office;
+use App\Models\Payout;
 use App\Models\Rating;
+use App\Models\ResultForm;
 use App\Models\Submission;
+use App\Models\TallyReadout;
 use App\Models\User;
 use App\Models\Ward;
+use App\Payments\FakePaystackClient;
+use App\Payments\HttpPaystackClient;
+use App\Payments\PaystackClient;
 use App\Services\IdentityHasher;
 use App\Sms\AfricasTalkingGateway;
 use App\Sms\LogSmsGateway;
@@ -89,6 +97,10 @@ class AppServiceProvider extends ServiceProvider
             )
             : new HashingEmbedder((int) config('ai.embeddings.dimensions')));
 
+        $this->app->bind(PaystackClient::class, fn () => filled(config('services.paystack.secret_key'))
+            ? new HttpPaystackClient((string) config('services.paystack.secret_key'))
+            : new FakePaystackClient);
+
         $this->app->bind(SmsGateway::class, fn () => filled(config('services.africastalking.api_key'))
             ? new AfricasTalkingGateway(
                 username: (string) config('services.africastalking.username'),
@@ -126,6 +138,11 @@ class AppServiceProvider extends ServiceProvider
             'cluster' => IssueCluster::class,
             'cluster_update' => ClusterUpdate::class,
             'rating' => Rating::class,
+            'campaign' => Campaign::class,
+            'result_form' => ResultForm::class,
+            'payout' => Payout::class,
+            'campaign_message' => CampaignMessage::class,
+            'tally_readout' => TallyReadout::class,
         ]);
 
         Route::model('cluster', IssueCluster::class);
@@ -145,6 +162,8 @@ class AppServiceProvider extends ServiceProvider
     private function defineGates(): void
     {
         Gate::define('admin', fn (User $user) => $user->is_active && $user->isAdmin());
+        Gate::define('campaign', fn (User $user) => $user->is_active && $user->isCampaignManager());
+        Gate::define('verify-forms', fn (User $user) => $user->is_active && $user->worksForCampaign());
         Gate::define('leader-dashboard', fn (User $user) => $user->is_active && $user->worksForLeader());
     }
 
@@ -196,6 +215,24 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('sms-inbound', fn (Request $request) => [
             Limit::perMinutes(10, 12)->by('sms-phone:'.self::phoneKey($request->input('from'))),
+        ]);
+
+        RateLimiter::for('ussd-inbound', fn (Request $request) => [
+            Limit::perMinute(30)->by('ussd-phone:'.self::phoneKey($request->input('phoneNumber'))),
+        ]);
+
+        RateLimiter::for('campaign-forms', fn (Request $request) => [
+            Limit::perHour(10)->by('campaign-phone:'.self::phoneKey($request->input('phone'))),
+            Limit::perHour(40)->by('campaign-ip:'.$request->ip()),
+        ]);
+
+        RateLimiter::for('agent-code', fn (Request $request) => [
+            Limit::perMinutes(10, 3)->by('agent-phone:'.self::phoneKey($request->input('phone'))),
+            Limit::perHour(20)->by('agent-ip:'.$request->ip()),
+        ]);
+
+        RateLimiter::for('phone-simulator', fn (Request $request) => [
+            Limit::perMinute(60)->by('sim-ip:'.$request->ip()),
         ]);
     }
 

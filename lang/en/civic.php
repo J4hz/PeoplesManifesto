@@ -39,6 +39,7 @@ return [
     'channel' => [
         'app' => 'online',
         'sms' => 'by SMS',
+        'campaign' => 'raised during the campaign',
     ],
     'trend' => [
         'new' => 'New',

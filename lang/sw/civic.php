@@ -39,6 +39,7 @@ return [
     'channel' => [
         'app' => 'mtandaoni',
         'sms' => 'kwa SMS',
+        'campaign' => 'wakati wa kampeni',
     ],
     'trend' => [
         'new' => 'Mpya',

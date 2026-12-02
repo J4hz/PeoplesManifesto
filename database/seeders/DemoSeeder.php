@@ -136,6 +136,8 @@ class DemoSeeder extends Seeder
         $ranker = app(ClusterRanker::class);
         IssueCluster::all()->each(fn (IssueCluster $cluster) => $ranker->recalculate($cluster));
 
+        $this->call(CampaignDemoSeeder::class);
+
         (new DispatchWeeklyBriefs)->handle(app(AnthropicClient::class), app(SpendGuard::class), app(TemplateBriefWriter::class));
     }
 

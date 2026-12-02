@@ -29,6 +29,15 @@ return [
         'webhook_ips' => array_filter(explode(',', (string) env('AT_WEBHOOK_IPS', ''))),
     ],
 
+    'paystack' => [
+        // Test keys start with sk_test_. Without a key, payouts go through a fake client.
+        'secret_key' => env('PAYSTACK_SECRET_KEY'),
+        'base_url' => env('PAYSTACK_BASE_URL', 'https://api.paystack.co'),
+        'currency' => 'KES',
+        // M-Pesa as a mobile money bank code for transfer recipients.
+        'mpesa_bank_code' => env('PAYSTACK_MPESA_BANK_CODE', 'MPESA'),
+    ],
+
     'turnstile' => [
         'site_key' => env('TURNSTILE_SITE_KEY'),
         'secret' => env('TURNSTILE_SECRET_KEY'),
