@@ -16,7 +16,8 @@ These notes track the campaign demo built on top of The People's Manifesto. Read
 4. Election day: agent web app (check in, incidents, photograph form, enter figures, offline queue), verification room (blind second entry, supervisor review), live tally, tally-centre read-out comparison, evidence pack.
 5. Agent payouts: Paystack Transfers to M-Pesa, released only for a verified form, confirmed by webhook. Test mode only.
 6. USSD and SMS: Africa's Talking sandbox callbacks, plus an on-screen phone simulator so the demo works without a real code.
-7. Office after the win: the existing People's Manifesto app, with consented campaign issues carried over.
+7. Office website after the win: the campaign site turns into Hon. Amina Wekesa's office site. Public issue tracker, promises with progress, issue detail with a timeline, raise an issue. Built on the existing People's Manifesto public pages.
+8. Office backend: the existing leader dashboard (respond, updates, notify reporters, ratings, audit log), with consented campaign issues carried over.
 
 ## Rules carried over from docs/BRIEF.md
 
@@ -25,5 +26,5 @@ Same stack (Laravel 12, Blade, Alpine only where needed), same palette and fonts
 ## Steps
 
 1. Done: clone, backup, notes.
-2. In progress: main page design on a canvas for approval. Nothing else is built until it is approved.
+2. In progress: main page design on a canvas for approval. Nothing else is built until it is approved. Change after review: the office website after the win is its own demo, separate from the office backend.
 3. Next: campaign site, campaign backend, election day, payouts, USSD, carry-over into the office app, tests, push the `campaign-demo` branch, the developer prompt for running it on the laptop.
