@@ -31,7 +31,13 @@ class UsageRecorder
 
     public function cost(string $model, int $input, int $output, int $cacheWrite = 0, int $cacheRead = 0, bool $batch = false): float
     {
-        $prices = config("ai.pricing.{$model}");
+        $role = match ($model) {
+            config('ai.models.intake') => 'intake',
+            config('ai.models.brief') => 'brief',
+            config('ai.embeddings.model') => 'embeddings',
+            default => null,
+        };
+        $prices = $role ? config("ai.pricing.{$role}") : null;
         if (! is_array($prices)) {
             return 0.0;
         }

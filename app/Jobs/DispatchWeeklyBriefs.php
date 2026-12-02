@@ -16,7 +16,7 @@ use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Monday morning: one brief model request per active ward, sent together through
+ * Monday morning: one brief request per active ward, sent together through
  * the Message Batches API at half the normal price. Never one call per report.
  */
 class DispatchWeeklyBriefs implements ShouldQueue

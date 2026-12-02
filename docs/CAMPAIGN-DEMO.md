@@ -5,7 +5,7 @@ These notes track the campaign demo built on top of The People's Manifesto. Read
 ## Starting point
 
 * Backup taken on 2 December 2026 before any change: `peoplesmanifesto-backup-2026-12-02.bundle` (full git history, every branch) and `peoplesmanifesto-backup-2026-12-02.zip` (working tree without vendor and node_modules).
-* `main` and `an earlier branch` both point at c71554f. Work happens on the `campaign-demo` branch so `main` stays untouched.
+* `main` points at the last commit before this work. Work happens on the `campaign-demo` branch so `main` stays untouched.
 * The existing app already covers the office side: residents raise issues, clusters are ranked, leaders respond, residents rate fixes, SMS flow through Africa's Talking. The demo reuses it for "in office" and adds the campaign and election day parts around it.
 
 ## What the demo has to show (from the proposal)

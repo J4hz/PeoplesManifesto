@@ -21,8 +21,8 @@ The pilot covers one ward or sub-county in Kiambu County. Design everything so m
 * Auth: Laravel Fortify for login, rate limiting and two-factor authentication for leader, staff and admin accounts
 * SMS and OTP: Africa's Talking (use their sandbox during development)
 * AI: Anthropic API, called only from queued jobs, never from a web request
-  * `intake-model-id` for per-submission intake (tagging, language normalisation, category, severity, ward)
-  * `brief-model-id` for weekly ward briefs and trend analysis, through the Message Batches API
+  * A small fast model for per-submission intake (tagging, language normalisation, category, severity, ward)
+  * A larger model for weekly ward briefs and trend analysis, through the Message Batches API
   * A separate embeddings model (for example Voyage AI) for similarity clustering, stored in pgvector
   * Use Anthropic's official PHP SDK if one exists; otherwise wrap Laravel's HTTP client in a small service class
 * Local environment: Laravel Sail (Docker) for Postgres, Redis and Mailpit
@@ -113,7 +113,7 @@ Keep the weights in a config file so they can be tuned without code changes.
 
 ## Cost controls for the Anthropic API
 
-* Never call brief model for single submissions. intake model handles intake. brief model only writes weekly briefs and trend analysis, through the Batch API.
+* Never call the larger model for single submissions. The small model handles intake. The larger model only writes weekly briefs and trend analysis, through the Batch API.
 * Use prompt caching for the fixed system prompts.
 * Log token usage per job so cost per ward per week is visible in the admin area.
 * A configurable monthly spend cap. When it is reached, intake keeps queueing and briefs pause until the next cycle.
@@ -169,12 +169,12 @@ You have full permission to build this project from start to finish in one run. 
 
 1. Laravel setup with Sail, Postgres with pgvector, Redis, ward seeders for the pilot area, citizen phone OTP login, Fortify with two-factor for leaders
 2. Submissions, the identity split, encrypted casts, rate limits, audit log with the database trigger
-3. AI intake jobs with intake model, embeddings, clustering and ranking, Horizon
+3. AI intake jobs with the intake model, embeddings, clustering and ranking, Horizon
 4. Citizen Blade views: raise issue, my ward, rate the fix, my reports
 5. Leader dashboard: overview, respond, updates, notifications, rating record, audit log view
 6. Ratings and the reopen job
 7. SMS flow with Africa's Talking, including SMS ratings
-8. Weekly briefs with brief model through the Batch API, token logging and the spend cap
+8. Weekly briefs through the Batch API, token logging and the spend cap
 9. Hardening: security headers and CSP, Turnstile, backups, Sentry, English and Kiswahili translations, privacy notice, deployment config and docs
 
 ## Final checks before you stop

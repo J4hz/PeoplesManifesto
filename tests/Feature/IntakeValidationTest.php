@@ -26,7 +26,7 @@ function modelReply(array|string $payload, string $stop = 'end_turn'): array
         'id' => 'msg_test',
         'type' => 'message',
         'role' => 'assistant',
-        'model' => 'intake-model-id',
+        'model' => 'test-intake-model',
         'stop_reason' => $stop,
         'content' => [['type' => 'text', 'text' => is_string($payload) ? $payload : json_encode($payload)]],
         'usage' => ['input_tokens' => 120, 'output_tokens' => 80, 'cache_creation_input_tokens' => 0, 'cache_read_input_tokens' => 900],
@@ -56,7 +56,7 @@ function pendingSubmission(string $body = 'Hakuna maji Kiuu kwa wiki moja'): Sub
     return app(CreateSubmission::class)->handle($citizen, ['body' => $body], null, 'app');
 }
 
-it('uses the model analyser when a key is set', function () {
+it('uses the Anthropic analyser when a key is set', function () {
     expect(app(IntakeAnalyzer::class))->toBeInstanceOf(AnthropicIntakeAnalyzer::class);
 });
 
@@ -80,7 +80,7 @@ it('sends untrusted text with no tools, a cached system prompt and a strict sche
 
         return $request->url() === 'https://api.anthropic.com/v1/messages'
             && $request->hasHeader('x-api-key', 'test-key')
-            && $body['model'] === 'intake-model-id'
+            && $body['model'] === 'test-intake-model'
             && ! array_key_exists('tools', $body)
             && $body['system'][0]['cache_control'] === ['type' => 'ephemeral']
             && $body['output_config']['format']['type'] === 'json_schema'
@@ -144,7 +144,7 @@ it('treats an HTTP error from the API as a failed attempt', function () {
 
 it('holds intake back once spend passes the hard ceiling', function () {
     config(['ai.spend.monthly_cap_usd' => 1]);
-    AiUsageLog::create(['job' => 'intake', 'model' => 'intake-model-id', 'cost_usd' => 5]);
+    AiUsageLog::create(['job' => 'intake', 'model' => 'test-intake-model', 'cost_usd' => 5]);
     Http::fake();
 
     $citizen = citizen();

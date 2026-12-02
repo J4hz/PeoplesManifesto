@@ -61,7 +61,7 @@ it('lets an admin suspend a leader but not themselves', function () {
 });
 
 it('shows AI cost per ward per week', function () {
-    AiUsageLog::create(['job' => 'intake', 'model' => 'intake-model-id', 'ward_id' => ward()->id, 'input_tokens' => 100, 'output_tokens' => 50, 'cost_usd' => 0.0123]);
+    AiUsageLog::create(['job' => 'intake', 'model' => 'test-intake-model', 'ward_id' => ward()->id, 'input_tokens' => 100, 'output_tokens' => 50, 'cost_usd' => 0.0123]);
 
     $this->actingAs(adminUser())->get('/admin/ai-usage')->assertOk()->assertSee('Kiuu')->assertSee('$0.0123');
 });

@@ -8,12 +8,12 @@ Read with `docs/BRIEF.md` and `docs/PLAN.md`.
 | --- | --- |
 | 1. Setup, Sail, pgvector, Redis, pilot seeders, resident OTP sign-in, Fortify with two factors | Done |
 | 2. Submissions, identity split, encrypted casts, rate limits, audit log with database triggers | Done |
-| 3. AI intake with intake model, embeddings, clustering, ranking, Horizon | Done |
+| 3. AI intake with the intake model, embeddings, clustering, ranking, Horizon | Done |
 | 4. Resident views: raise issue, my ward, rate the fix, my reports | Done |
 | 5. Leader dashboard: overview, respond, updates, notifications, rating record, audit log | Done |
 | 6. Ratings and the reopen job | Done |
 | 7. SMS flow with Africa's Talking, including SMS ratings | Done |
-| 8. Weekly briefs with brief model through the Batches API, token logging, spend cap | Done |
+| 8. Weekly briefs through the Batches API, token logging, spend cap | Done |
 | 9. Hardening: headers and CSP, Turnstile, backups, Sentry, translations, privacy notice, deployment | Done |
 
 Phases 2 to 8 were built together and landed in one commit once the whole suite passed, rather than one commit per phase. Phase 9 is its own commit.
@@ -47,4 +47,4 @@ Hosting is Laravel Cloud. Follow `docs/deploy/laravel-cloud.md` step by step. Be
 
 ## Summary
 
-The platform takes reports from residents by web or SMS in English, Kiswahili or Sheng, stores who sent them apart from what they said, sorts each report with model intake model under a strict schema, groups similar reports with pgvector and ranks the groups by distinct residents, severity, spread, growth and account trust. Leaders see only their own jurisdiction, post public updates (staff draft, leaders publish), and mark work done. Residents who reported an issue rate the fix, and a daily job reopens it when most say it was not fixed. Leaders get a Monday brief written by model brief model through the Batches API, with token costs logged per ward and a monthly cap. Every leader and admin action goes to an audit log that the database itself refuses to change.
+The platform takes reports from residents by web or SMS in English, Kiswahili or Sheng, stores who sent them apart from what they said, sorts each report with a language model under a strict schema, groups similar reports with pgvector and ranks the groups by distinct residents, severity, spread, growth and account trust. Leaders see only their own jurisdiction, post public updates (staff draft, leaders publish), and mark work done. Residents who reported an issue rate the fix, and a daily job reopens it when most say it was not fixed. Leaders get a Monday brief written by a language model through the Batches API, with token costs logged per ward and a monthly cap. Every leader and admin action goes to an audit log that the database itself refuses to change.

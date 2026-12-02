@@ -29,6 +29,8 @@
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="DEMO_MODE" value="false"/>
+        <env name="AI_INTAKE_MODEL" value="test-intake-model"/>
+        <env name="AI_BRIEF_MODEL" value="test-brief-model"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="ANTHROPIC_API_KEY" value=""/>
         <env name="VOYAGE_API_KEY" value=""/>

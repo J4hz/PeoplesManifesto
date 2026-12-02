@@ -9,9 +9,10 @@ return [
         'timeout' => 60,
     ],
 
+    // Model IDs from the Anthropic console. Required when ANTHROPIC_API_KEY is set.
     'models' => [
-        'intake' => env('AI_INTAKE_MODEL', 'intake-model-id'),
-        'brief' => env('AI_BRIEF_MODEL', 'brief-model-id'),
+        'intake' => env('AI_INTAKE_MODEL'),
+        'brief' => env('AI_BRIEF_MODEL'),
     ],
 
     'intake' => [
@@ -33,13 +34,14 @@ return [
     ],
 
     /*
-    | USD per million tokens. Check against the provider pricing pages before
-    | launch. Batch requests are billed at batch_multiplier of these rates.
+    | USD per million tokens, by the job the model does, so changing a model ID
+    | in .env does not lose its price. Check against the provider pricing pages
+    | before launch. Batch requests are billed at batch_multiplier of these rates.
     */
     'pricing' => [
-        'intake-model-id' => ['input' => 0.10, 'output' => 0.50, 'cache_write' => 0.125, 'cache_read' => 0.01],
-        'brief-model-id' => ['input' => 10.00, 'output' => 50.00, 'cache_write' => 12.50, 'cache_read' => 0.25],
-        'voyage-3.5' => ['input' => 0.06, 'output' => 0, 'cache_write' => 0, 'cache_read' => 0],
+        'intake' => ['input' => 0.10, 'output' => 0.50, 'cache_write' => 0.125, 'cache_read' => 0.01],
+        'brief' => ['input' => 10.00, 'output' => 50.00, 'cache_write' => 12.50, 'cache_read' => 0.25],
+        'embeddings' => ['input' => 0.06, 'output' => 0, 'cache_write' => 0, 'cache_read' => 0],
     ],
 
     'batch_multiplier' => 0.5,

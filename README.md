@@ -31,7 +31,7 @@ Then, in two more terminals:
 
 Open http://localhost. Mail goes to Mailpit at http://localhost:8025.
 
-With no API keys set the app runs on local stand-ins: a keyword analyser instead of model, a hashing embedder instead of Voyage, SMS written to `storage/logs/laravel.log` instead of sent, and weekly briefs written from the figures. Sign-in codes for residents appear in that log.
+With no API keys set the app runs on local stand-ins: a keyword analyser instead of the language model, a hashing embedder instead of Voyage, SMS written to `storage/logs/laravel.log` instead of sent, and weekly briefs written from the figures. Sign-in codes for residents appear in that log.
 
 ### Demo accounts
 
@@ -97,8 +97,8 @@ Every value lives in `.env`. `.env.example` lists them all with comments.
 | `REDIS_*` or `REDIS_URL` | Queues, cache and sessions. |
 | `SESSION_SECURE_COOKIE`, `SESSION_SAME_SITE`, `SESSION_ENCRYPT` | Cookie settings. Secure cookies are on by default in production. |
 | `MAIL_*` | Password reset links and reopen notices for leaders. |
-| `ANTHROPIC_API_KEY` | model for report intake (intake model) and weekly briefs (brief model, through the Batches API). |
-| `AI_INTAKE_MODEL`, `AI_BRIEF_MODEL` | Model names. Defaults are `intake-model-id` and `brief-model-id`. |
+| `ANTHROPIC_API_KEY` | Language model for report intake and weekly briefs (briefs go through the Batches API). |
+| `AI_INTAKE_MODEL`, `AI_BRIEF_MODEL` | Model IDs from the Anthropic console: a small fast model for intake, a larger one for weekly briefs. Required when `ANTHROPIC_API_KEY` is set. |
 | `AI_MONTHLY_CAP_USD` | Monthly AI budget. Weekly briefs pause at the cap. Intake continues up to 20 percent above it, then waits for the next month. |
 | `VOYAGE_API_KEY`, `VOYAGE_MODEL` | Embeddings for grouping similar reports. |
 | `CLUSTER_SIMILARITY_THRESHOLD` | How alike two reports must be to share an issue. 0.82 by default. |
@@ -164,7 +164,7 @@ Render services do not share a disk, so set `PHOTOS_DISK=s3` with a private buck
 
 ## Where things are
 
-- `app/Ai` model intake, briefs, schema checks, cost tracking and the spend cap
+- `app/Ai` Model intake, briefs, schema checks, cost tracking and the spend cap
 - `app/Embeddings` Voyage client and the local hashing embedder
 - `app/Sms` Africa's Talking gateway and the SMS conversation
 - `app/Services` ranking, clustering, identity hashing, audit log, photo storage

@@ -35,7 +35,7 @@ it('writes template briefs for every active ward when there is no key', function
     Http::assertNothingSent();
 });
 
-it('sends one brief model batch for all wards and stores the results', function () {
+it('sends one brief batch for all wards and stores the results', function () {
     config(['ai.anthropic.key' => 'test-key']);
     clusterWithReporters([citizen(), citizen()], ['title' => 'No water in Kiuu']);
 
@@ -54,7 +54,7 @@ it('sends one brief model batch for all wards and stores the results', function 
 
         return $request->url() === 'https://api.anthropic.com/v1/messages/batches'
             && count($request['requests']) === 8
-            && $first['model'] === 'brief-model-id'
+            && $first['model'] === 'test-brief-model'
             && $first['system'][0]['cache_control'] === ['type' => 'ephemeral']
             && $first['output_config']['format']['type'] === 'json_schema'
             && ! array_key_exists('tools', $first)
@@ -68,7 +68,7 @@ it('sends one brief model batch for all wards and stores the results', function 
     $line = fn (string $id, array|string $payload, string $type = 'succeeded') => json_encode([
         'custom_id' => $id,
         'result' => $type === 'succeeded' ? ['type' => 'succeeded', 'message' => [
-            'model' => 'brief-model-id',
+            'model' => 'test-brief-model',
             'stop_reason' => 'end_turn',
             'content' => [['type' => 'text', 'text' => is_string($payload) ? $payload : json_encode($payload)]],
             'usage' => ['input_tokens' => 1000, 'output_tokens' => 300, 'cache_read_input_tokens' => 2000, 'cache_creation_input_tokens' => 0],
@@ -98,7 +98,7 @@ it('sends one brief model batch for all wards and stores the results', function 
 
 it('pauses model briefs once the monthly cap is reached', function () {
     config(['ai.anthropic.key' => 'test-key', 'ai.spend.monthly_cap_usd' => 10]);
-    AiUsageLog::create(['job' => 'intake', 'model' => 'intake-model-id', 'cost_usd' => 10.5]);
+    AiUsageLog::create(['job' => 'intake', 'model' => 'test-intake-model', 'cost_usd' => 10.5]);
     Http::fake();
 
     dispatchBriefs();

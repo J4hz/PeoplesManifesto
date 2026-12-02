@@ -20,7 +20,7 @@ use Pgvector\Laravel\Vector;
 use Throwable;
 
 /**
- * Intake for one report: intake model tags it, the embedder places it, the clusterer
+ * Intake for one report: The intake model tags it, the embedder places it, the clusterer
  * groups it and the ranker rescores the group. The report only becomes
  * "processed" once the model's output has passed the schema.
  */

@@ -35,7 +35,7 @@ One line of reasoning for each choice made without asking.
 * Clusters are matched within the same ward and category, by cosine similarity on the English translation's embedding, threshold 0.82 (in `config/civic.php`). The local hashing embedder uses 0.3 because its scores run much lower.
 * A trend is called "falling" only when at least two residents raised it in the previous week. One quiet resident is not a trend.
 * Template briefs list only issues marked done as improving. An issue that went quiet may simply be ignored.
-* Cluster titles and summaries are rewritten by intake model when an issue reaches 3, 10, 25, 50, 100 and 250 reports. Reports flagged for personal details are left out of that text. These rewrites pause with the briefs at the spend cap.
+* Cluster titles and summaries are rewritten by the intake model when an issue reaches 3, 10, 25, 50, 100 and 250 reports. Reports flagged for personal details are left out of that text. These rewrites pause with the briefs at the spend cap.
 * Categories route to an office type through `config/civic.php` (for example water and roads to the MCA, schools and security to the MP). Any leader whose jurisdiction covers the ward can respond. Only leaders, never staff, can set Done.
 * Each time a cluster is marked Done its `done_round` goes up, and ratings are per round, so a reopened and re-fixed issue gets a fresh vote.
 * When the 7 day window ends with nobody rating, the cluster stays Done and the window closes.
@@ -44,8 +44,8 @@ One line of reasoning for each choice made without asking.
 ## AI cost
 
 * At the monthly cap, weekly briefs pause until the next month. Intake keeps running because each call costs a fraction of a cent, until spend passes the hard ceiling (cap times 1.2). Past that, intake jobs are released back to the queue every hour and wait for the new month.
-* Intake runs intake model at `low` effort with a structured JSON schema and still validates the output with a strict Laravel validator before saving.
-* brief model briefs go through the Batches API, which costs half the standard rate. The server-side fallback parameter is not sent because the Batches API rejects it.
+* Intake runs the intake model at `low` effort with a structured JSON schema and still validates the output with a strict Laravel validator before saving.
+* Weekly briefs go through the Batches API, which costs half the standard rate. The server-side fallback parameter is not sent because the Batches API rejects it.
 * Prices live in `config/ai.php` and should be checked against Anthropic's pricing page before launch.
 
 ## SMS

@@ -67,11 +67,11 @@ Database triggers also block DELETE on submissions, changes to what a citizen wr
 
 ## Jobs and schedule
 
-* `ProcessSubmission` (queue `intake`): intake model intake, schema validation, embedding, clustering, ranking. On invalid output it marks the submission unprocessed and retries with backoff.
+* `ProcessSubmission` (queue `intake`): Model intake, schema validation, embedding, clustering, ranking. On invalid output it marks the submission unprocessed and retries with backoff.
 * `RecalculateCluster` (queue `default`): counts, spread, trend, score.
-* `RefreshClusterSummary` (queue `intake`): intake model rewrites the cluster title and summary when membership crosses 3, 10, 25, 50, 100.
+* `RefreshClusterSummary` (queue `intake`): The intake model rewrites the cluster title and summary when membership crosses 3, 10, 25, 50, 100.
 * `CheckDoneClusters` daily 06:15: applies the reopen rule.
-* `DispatchWeeklyBriefs` Monday 05:30: one brief model batch for every active ward, skipped when the spend cap is reached.
+* `DispatchWeeklyBriefs` Monday 05:30: one brief batch for every active ward, skipped when the spend cap is reached.
 * `PollBriefBatches` every 15 minutes: stores finished briefs and logs tokens.
 * `backup:clean` and `backup:run` daily, `backup:monitor` daily.
 * `horizon:snapshot` every five minutes.

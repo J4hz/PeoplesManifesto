@@ -114,6 +114,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Demo mode shows sign-in codes on screen. It must never run against real residents.
+        // With a key but no model IDs every call would fail, so stop at boot with a clear message.
+        if (filled(config('ai.anthropic.key')) && (blank(config('ai.models.intake')) || blank(config('ai.models.brief')))) {
+            throw new RuntimeException('ANTHROPIC_API_KEY is set, so AI_INTAKE_MODEL and AI_BRIEF_MODEL must be set too.');
+        }
+
         if (config('civic.demo.enabled') && $this->app->isProduction()) {
             throw new RuntimeException('DEMO_MODE cannot be used with APP_ENV=production. Use APP_ENV=demo for a demo site.');
         }
