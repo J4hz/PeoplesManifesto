@@ -10,7 +10,7 @@
                 <a href="{{ route('office.promises', $campaign) }}" @if ($active === 'promises') aria-current="page" @endif>Promises</a>
                 <a href="{{ route('office.issues', $campaign) }}" @if ($active === 'issues') aria-current="page" @endif>Ward issues</a>
                 <a href="{{ route('leaders.show', $leader) }}">Ratings record</a>
-                <a class="btn" href="{{ route('home') }}">Raise an issue</a>
+                <a class="btn" href="{{ auth('citizen')->check() ? route('home') : route('citizen.sign-in') }}">Raise an issue</a>
             </nav>
         </div>
     </header>

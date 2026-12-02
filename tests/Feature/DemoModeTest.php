@@ -14,7 +14,8 @@ it('shows the sign-in code on screen and a banner on every page in demo mode', f
     config(['civic.demo.enabled' => true]);
     Bus::fake([SendSms::class]);
 
-    $this->get('/')->assertSee('Demo site. Reports here do not reach any real leader.');
+    $this->get('/')->assertRedirect(route('demo'));
+    $this->get('/sign-in')->assertSee('Demo site. Reports here do not reach any real leader.');
 
     $this->post('/sign-in', ['phone' => '0712345678'])->assertRedirect(route('citizen.sign-in.verify'));
 

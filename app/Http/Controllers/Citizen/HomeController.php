@@ -16,6 +16,11 @@ class HomeController extends Controller
     {
         $citizen = $request->user('citizen');
 
+        // A demo site opens on the guided tour. Residents still sign in at /sign-in.
+        if ($citizen === null && config('civic.demo.enabled')) {
+            return redirect()->route('demo');
+        }
+
         if ($citizen === null) {
             return view('citizen.welcome', [
                 'constituencies' => Constituency::with(['county', 'wards' => fn ($q) => $q->active()->orderBy('name')])

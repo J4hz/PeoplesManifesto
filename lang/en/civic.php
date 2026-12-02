@@ -61,6 +61,7 @@ return [
     'demo' => [
         'banner' => 'Demo site. Reports here do not reach any real leader. Please do not include real names, phone numbers or private details.',
         'code' => 'Demo site: your code is :code. On the live site it arrives by SMS.',
+        'guide' => 'Open the demo guide',
     ],
     'none_yet' => 'None yet',
     'skip_to_content' => 'Skip to content',

@@ -5,7 +5,7 @@
             <h1 class="display">What we promised, what is done, and what you are raising now.</h1>
             <p class="lede">Every issue residents raise is grouped, ranked and answered here in public. When we mark something done, the residents who raised it say whether it was really fixed.</p>
             <div class="row">
-                <a class="btn" href="{{ route('home') }}">Raise an issue</a>
+                <a class="btn" href="{{ auth('citizen')->check() ? route('home') : route('citizen.sign-in') }}">Raise an issue</a>
                 <a class="btn btn-quiet" href="{{ route('office.issues', $campaign) }}">See ward issues</a>
             </div>
         </div>

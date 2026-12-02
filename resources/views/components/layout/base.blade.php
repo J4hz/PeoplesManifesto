@@ -14,7 +14,7 @@
 <body>
     <a class="skip-link" href="#main">{{ __('civic.skip_to_content') }}</a>
     @if (config('civic.demo.enabled'))
-        <div class="demo-banner" role="note">{{ __('civic.demo.banner') }}</div>
+        <div class="demo-banner" role="note">{{ __('civic.demo.banner') }} <a href="{{ route('demo') }}">{{ __('civic.demo.guide') }}</a></div>
     @endif
     {{ $slot }}
     @stack('scripts')

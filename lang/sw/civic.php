@@ -61,6 +61,7 @@ return [
     'demo' => [
         'banner' => 'Hili ni jukwaa la majaribio. Ripoti zinazotumwa hapa hazifiki kwa kiongozi yeyote halisi. Tafadhali usiweke majina halisi, nambari za simu wala taarifa za faragha.',
         'code' => 'Jukwaa la majaribio: nambari yako ni :code. Kwenye jukwaa halisi inakuja kwa SMS.',
+        'guide' => 'Fungua mwongozo wa majaribio',
     ],
     'none_yet' => 'Bado',
     'skip_to_content' => 'Ruka hadi maudhui',
