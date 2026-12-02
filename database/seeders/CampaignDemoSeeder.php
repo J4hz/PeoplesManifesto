@@ -82,6 +82,8 @@ class CampaignDemoSeeder extends Seeder
         app(Handover::class)->run($campaign, User::where('email', 'campaign@manifesto.test')->first());
         $this->officeWork($ward);
         $this->raise($campaign, $issues['later'], 1);
+
+        $this->call(CampaignDemoVolumeSeeder::class);
     }
 
     /**

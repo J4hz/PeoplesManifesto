@@ -1,22 +1,19 @@
 <x-layout.campaign-site :campaign="$campaign" title="Agenda" active="agenda">
-    <section class="wrap wrap-page section">
-        <h1 class="display">The agenda</h1>
-        <p class="lede">Each item comes from issues residents raised. The count beside each one is how many issues on that topic have come in so far.</p>
+    <section class="b-wrap b-page-head">
+        <p class="b-sw" lang="sw">Ahadi zetu</p>
+        <h1 class="b-display b-page-title">The agenda Kijani wrote.</h1>
+        <p class="b-lead">Each commitment comes from issues residents raised. The count is how many issues on that topic have come in so far.</p>
     </section>
-    <section class="wrap wrap-page stack-lg section-tight">
-        @foreach ($campaign->agenda as $i => $item)
-            <article class="card split split-wide-left">
-                <div>
-                    <span class="kicker">{{ $i + 1 }}. {{ __('civic.category.'.$item['category']) }}</span>
-                    <h2 class="h-card">{{ $item['title'] }}</h2>
-                    <p class="muted">{{ $item['summary'] }}</p>
-                </div>
-                <div class="stat">
-                    <div class="stat-value">{{ $raised[$item['category']] ?? 0 }}</div>
-                    <div class="stat-label">issues raised on {{ Str::lower(__('civic.category.'.$item['category'])) }}</div>
-                </div>
-            </article>
-        @endforeach
-        <p><a class="btn" href="{{ route('site.raise', $campaign) }}">Something missing? Raise it</a></p>
+    <section class="b-wrap b-section-tight">
+        <ol class="b-agenda">
+            @foreach ($campaign->agenda as $item)
+                <li>
+                    <h3>{{ $item['title'] }}</h3>
+                    <p class="b-muted">{{ $item['summary'] }}</p>
+                    <span class="b-count">{{ $raised[$item['category']] ?? 0 }} issues</span>
+                </li>
+            @endforeach
+        </ol>
+        <div class="b-actions b-board-cta"><a class="b-btn" href="{{ route('site.raise', $campaign) }}">Something missing? Raise it</a></div>
     </section>
 </x-layout.campaign-site>

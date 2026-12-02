@@ -81,7 +81,10 @@ it('keeps the campaign backend from leaders, verifiers and residents', function 
 });
 
 it('never shows a phone number on the public site or in the issues list', function () {
-    $issue = CampaignIssue::whereNotNull('phone')->firstOrFail();
+    $issue = app(\App\Campaign\IssueIntake::class)->raise($this->campaign, [
+        'category' => 'water', 'body' => 'Our tank at the church has been empty since Friday.',
+        'phone' => '+254700000588', 'office_follow_up' => true,
+    ], 'web');
     $local = '0'.substr($issue->phone, -9);
 
     $this->get('/c/amina-wekesa')->assertDontSee($issue->body)->assertDontSee($local);

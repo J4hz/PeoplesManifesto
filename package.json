@@ -8,6 +8,8 @@
     },
     "dependencies": {
         "@alpinejs/csp": "^3.14.9",
+        "@fontsource-variable/fraunces": "^5.3.0",
+        "@fontsource-variable/manrope": "^5.3.0",
         "@fontsource/archivo": "^5.2.5",
         "@fontsource/source-sans-3": "^5.2.5"
     },

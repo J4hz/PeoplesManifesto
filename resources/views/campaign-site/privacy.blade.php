@@ -1,7 +1,9 @@
 <x-layout.campaign-site :campaign="$campaign" title="How we use your information">
-    <section class="wrap section prose">
-        <h1>How we use your information</h1>
-        <p>The {{ $campaign->candidate_name }} campaign is the data controller for what you share here. The platform provider processes it for the campaign under a written agreement. Both are registered with the Office of the Data Protection Commissioner.</p>
+    <section class="b-wrap b-page-head">
+        <h1 class="b-display b-page-title">How we use your information.</h1>
+    </section>
+    <section class="b-wrap b-prose">
+        <p class="b-lead">The {{ $campaign->candidate_name }} campaign is the data controller for what you share here. The platform provider processes it for the campaign under a written agreement. Both are registered with the Office of the Data Protection Commissioner.</p>
         <h2>What we keep</h2>
         <p>The issue you describe, the topic and your polling centre. Your phone number only if you ticked one of the boxes, and a record of what you agreed to and when.</p>
         <h2>What each box means</h2>

@@ -1,10 +1,16 @@
-@php $labels = ['done' => 'Done', 'in_progress' => 'In progress', 'not_started' => 'Not started']; @endphp
-<article class="card card-col">
-    <div class="row row-between">
-        <span class="kicker">{{ __('civic.category.'.$item['category']) }}</span>
-        <span class="pill pill-{{ ['done' => 'done', 'in_progress' => 'in_progress', 'not_started' => 'open'][$item['status']] }}">{{ $labels[$item['status']] }}</span>
+@php
+    $stamps = [
+        'done' => ['Imetimizwa', 'Kept'],
+        'in_progress' => ['Inaendelea', 'Under way'],
+        'not_started' => ['Bado', 'Not yet'],
+    ];
+    [$sw, $en] = $stamps[$item['status']];
+@endphp
+<li class="b-promise">
+    <div>
+        <p class="b-small b-muted">{{ __('civic.category.'.$item['category']) }}</p>
+        <h3>{{ $item['title'] }}</h3>
     </div>
-    <h3 class="h-card">{{ $item['title'] }}</h3>
-    <p class="muted">{{ $item['summary'] }}</p>
-    <div class="card-foot"><strong>Progress:</strong> {{ $item['progress'] }}</div>
-</article>
+    <p class="b-muted"><strong>Progress:</strong> {{ $item['progress'] }}</p>
+    <span class="b-stamp b-stamp-{{ $item['status'] }}"><span lang="sw">{{ $sw }}</span><small>{{ $en }}</small></span>
+</li>

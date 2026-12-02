@@ -303,4 +303,40 @@ Alpine.data('phoneSim', () => ({
     },
 }));
 
+// Campaign site: residents pick a polling centre and see its topic totals.
+Alpine.data('areaBoard', () => ({
+    init() {
+        this.areas = JSON.parse(this.$el.dataset.board);
+        this.$el.querySelectorAll('[data-area]').forEach((chip) => chip.addEventListener('click', () => this.show(Number(chip.dataset.area))));
+    },
+    show(index) {
+        const area = this.areas[index];
+        this.$el.querySelectorAll('[data-area]').forEach((chip) => chip.setAttribute('aria-pressed', String(Number(chip.dataset.area) === index)));
+        this.$el.querySelector('[data-area-name]').textContent = area.area;
+        this.$el.querySelector('[data-area-total]').textContent = area.total;
+        const list = this.$el.querySelector('[data-bars]');
+        list.replaceChildren();
+        const max = area.topics.length ? area.topics[0].n : 1;
+        area.topics.forEach((topic) => {
+            const row = document.createElement('li');
+            row.className = 'b-bar-row';
+            const label = document.createElement('span');
+            label.textContent = topic.label;
+            const count = document.createElement('strong');
+            count.textContent = topic.n;
+            const bar = document.createElement('progress');
+            bar.max = max;
+            bar.value = topic.n;
+            bar.textContent = topic.n;
+            row.append(label, count, bar);
+            list.append(row);
+        });
+        if (area.topics.length === 0) {
+            const empty = document.createElement('li');
+            empty.textContent = 'No issues from this centre yet. Be the first.';
+            list.append(empty);
+        }
+    },
+}));
+
 Alpine.start();
