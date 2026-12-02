@@ -44,6 +44,9 @@ class CampaignDemoVolumeSeeder extends Seeder
 
     public function run(): void
     {
+        // Reports must be sorted and grouped now, not left for a queue worker.
+        config(['queue.default' => 'sync']);
+
         $campaign = Campaign::where('slug', 'amina-wekesa')->first();
         if ($campaign === null || $campaign->issues()->count() >= 120) {
             return;
