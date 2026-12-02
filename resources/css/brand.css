@@ -8,17 +8,17 @@
 @import '@fontsource-variable/manrope/index.css';
 
 :root {
-    --leaf-900: #0b3a28;
-    --leaf-700: #0f5a3c;
-    --leaf-500: #2f7d57;
-    --leaf-200: #cfe1c4;
-    --leaf-100: #e6efdf;
-    --leaf-50: #f3f7ef;
-    --ink: #0e2118;
-    --ink-soft: #3f5348;
+    --brand-900: #0c3d60;
+    --brand-700: #1a6fa8;
+    --brand-500: #3b8fc9;
+    --brand-200: #c7e2f4;
+    --brand-100: #e8f3fb;
+    --brand-50: #f4f9fd;
+    --ink: #0b2233;
+    --ink-soft: #3d5568;
     --sun: #f2c14e;
     --white: #ffffff;
-    --line: #c3d6b8;
+    --line: #b6d5ea;
 
     --display: 'Fraunces Variable', Georgia, serif;
     --body: 'Manrope Variable', system-ui, sans-serif;
@@ -55,7 +55,7 @@ html {
 
 body {
     margin: 0;
-    background: var(--leaf-100);
+    background: var(--brand-100);
     color: var(--ink);
     font-family: var(--body);
     font-size: 1.0625rem;
@@ -82,7 +82,7 @@ svg {
 }
 
 a {
-    color: var(--leaf-700);
+    color: var(--brand-700);
 }
 
 :focus-visible {
@@ -150,7 +150,7 @@ a {
     font-variation-settings: 'SOFT' 100, 'WONK' 1;
     letter-spacing: -0.02em;
     line-height: 0.98;
-    color: var(--leaf-700);
+    color: var(--brand-700);
 }
 
 .b-hero-title {
@@ -198,7 +198,7 @@ a {
     font-family: var(--display);
     font-style: italic;
     font-weight: 600;
-    color: var(--leaf-700);
+    color: var(--brand-700);
     font-size: 1.15rem;
 }
 
@@ -213,7 +213,7 @@ a {
     padding: 0 26px;
     border: 0;
     border-radius: var(--pill);
-    background: var(--leaf-700);
+    background: var(--brand-700);
     color: var(--white);
     font: inherit;
     font-weight: 700;
@@ -223,28 +223,28 @@ a {
 }
 
 .b-btn:hover {
-    background: var(--leaf-900);
+    background: var(--brand-900);
     color: var(--white);
 }
 
 .b-btn-soft {
-    background: var(--leaf-200);
-    color: var(--leaf-900);
+    background: var(--brand-200);
+    color: var(--brand-900);
 }
 
 .b-btn-soft:hover {
     background: var(--line);
-    color: var(--leaf-900);
+    color: var(--brand-900);
 }
 
 .b-btn-light {
-    background: var(--leaf-100);
-    color: var(--leaf-900);
+    background: var(--brand-100);
+    color: var(--brand-900);
 }
 
 .b-btn-light:hover {
     background: var(--white);
-    color: var(--leaf-900);
+    color: var(--brand-900);
 }
 
 .b-btn-block {
@@ -260,8 +260,8 @@ a {
 /* Header */
 
 .b-strip {
-    background: var(--leaf-900);
-    color: var(--leaf-200);
+    background: var(--brand-900);
+    color: var(--brand-200);
     font-size: 0.875rem;
 }
 
@@ -281,7 +281,7 @@ a {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: var(--leaf-100);
+    background: var(--brand-100);
     border-bottom: 1px solid var(--line);
 }
 
@@ -300,7 +300,7 @@ a {
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    color: var(--leaf-700);
+    color: var(--brand-700);
 }
 
 .b-logo svg {
@@ -344,7 +344,7 @@ a {
 
 .b-nav a:hover,
 .b-nav a[aria-current='page'] {
-    color: var(--leaf-700);
+    color: var(--brand-700);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
@@ -416,7 +416,7 @@ a {
     font-weight: 800;
     font-size: 2.4rem;
     line-height: 1;
-    color: var(--leaf-900);
+    color: var(--brand-900);
 }
 
 .b-figure span {
@@ -455,7 +455,7 @@ a {
     font-weight: 800;
     font-size: 1.7rem;
     line-height: 1.1;
-    color: var(--leaf-700);
+    color: var(--brand-700);
 }
 
 .b-caption {
@@ -468,7 +468,7 @@ a {
 /* The agenda in three words, on a deep green band. */
 
 .b-pledges {
-    background: var(--leaf-900);
+    background: var(--brand-900);
     color: var(--white);
     overflow: hidden;
 }
@@ -498,7 +498,7 @@ a {
     font-style: normal;
     font-weight: 600;
     font-size: 0.95rem;
-    color: var(--leaf-200);
+    color: var(--brand-200);
     margin-top: 6px;
 }
 
@@ -552,24 +552,24 @@ a {
     padding: 0 18px;
     border: 0;
     border-radius: var(--pill);
-    background: var(--leaf-100);
-    color: var(--leaf-900);
+    background: var(--brand-100);
+    color: var(--brand-900);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
 }
 
 .b-chip:hover {
-    background: var(--leaf-200);
+    background: var(--brand-200);
 }
 
 .b-chip[aria-pressed='true'] {
-    background: var(--leaf-700);
+    background: var(--brand-700);
     color: var(--white);
 }
 
 .b-board {
-    background: var(--leaf-50);
+    background: var(--brand-50);
     border: 1px solid var(--line);
     border-radius: var(--round);
     padding: 28px;
@@ -615,28 +615,28 @@ a {
     height: 14px;
     border: 0;
     border-radius: var(--pill);
-    background: var(--leaf-200);
+    background: var(--brand-200);
     overflow: hidden;
 }
 
 .b-bar-row progress::-webkit-progress-bar {
-    background: var(--leaf-200);
+    background: var(--brand-200);
     border-radius: var(--pill);
 }
 
 .b-bar-row progress::-webkit-progress-value {
-    background: var(--leaf-700);
+    background: var(--brand-700);
     border-radius: var(--pill);
     transition: width 0.4s ease;
 }
 
 .b-bar-row progress::-moz-progress-bar {
-    background: var(--leaf-700);
+    background: var(--brand-700);
     border-radius: var(--pill);
 }
 
 .b-bar-row:first-child progress::-webkit-progress-value {
-    background: var(--leaf-900);
+    background: var(--brand-900);
 }
 
 .b-channels {
@@ -651,13 +651,13 @@ a {
     align-items: center;
     padding: 14px 18px;
     border-radius: 18px;
-    background: var(--leaf-100);
+    background: var(--brand-100);
 }
 
 .b-channel b {
     font-family: var(--display);
     font-size: 1.25rem;
-    color: var(--leaf-900);
+    color: var(--brand-900);
     min-width: 92px;
 }
 
@@ -692,7 +692,7 @@ a {
     font-weight: 800;
     font-size: 2.6rem;
     line-height: 1;
-    color: var(--leaf-500);
+    color: var(--brand-500);
 }
 
 .b-agenda h3 {
@@ -705,7 +705,7 @@ a {
 .b-agenda .b-count {
     font-weight: 700;
     white-space: nowrap;
-    color: var(--leaf-700);
+    color: var(--brand-700);
 }
 
 /* About */
@@ -716,7 +716,7 @@ a {
     font-weight: 600;
     font-size: clamp(1.7rem, 3.2vw, 2.5rem);
     line-height: 1.2;
-    color: var(--leaf-900);
+    color: var(--brand-900);
     border-left: 6px solid var(--sun);
     padding-left: 24px;
 }
@@ -727,7 +727,7 @@ a {
     gap: 10px 24px;
     padding: 24px;
     border-radius: var(--round);
-    background: var(--leaf-100);
+    background: var(--brand-100);
 }
 
 .b-facts dt {
@@ -741,7 +741,7 @@ a {
 /* Join band */
 
 .b-band {
-    background: var(--leaf-700);
+    background: var(--brand-700);
     color: var(--white);
 }
 
@@ -752,11 +752,11 @@ a {
 
 .b-band .b-body,
 .b-band .b-muted {
-    color: var(--leaf-200);
+    color: var(--brand-200);
 }
 
 .b-panel {
-    background: var(--leaf-900);
+    background: var(--brand-900);
     border-radius: var(--round);
     padding: 32px;
 }
@@ -798,7 +798,7 @@ a {
     padding: 12px 16px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: var(--leaf-50);
+    background: var(--brand-50);
     color: var(--ink);
     font: inherit;
 }
@@ -811,7 +811,7 @@ textarea.b-input {
 .b-input:focus {
     outline: 3px solid var(--sun);
     outline-offset: 0;
-    border-color: var(--leaf-700);
+    border-color: var(--brand-700);
 }
 
 .b-panel .b-input {
@@ -821,7 +821,7 @@ textarea.b-input {
 }
 
 .b-panel .b-input::placeholder {
-    color: var(--leaf-200);
+    color: var(--brand-200);
 }
 
 .b-panel select.b-input option {
@@ -829,13 +829,13 @@ textarea.b-input {
 }
 
 .b-panel-light .b-input {
-    background: var(--leaf-50);
+    background: var(--brand-50);
     border-color: var(--line);
     color: var(--ink);
 }
 
 .b-panel .b-hint {
-    color: var(--leaf-200);
+    color: var(--brand-200);
 }
 
 .b-panel-light .b-hint {
@@ -885,14 +885,14 @@ fieldset {
     min-height: 44px;
     padding: 0 16px;
     border-radius: var(--pill);
-    background: var(--leaf-100);
-    color: var(--leaf-900);
+    background: var(--brand-100);
+    color: var(--brand-900);
     font-weight: 700;
     font-size: 0.95rem;
 }
 
 .b-topic input:checked + span {
-    background: var(--leaf-700);
+    background: var(--brand-700);
     color: var(--white);
 }
 
@@ -907,7 +907,7 @@ fieldset {
     align-items: flex-start;
     padding: 14px 16px;
     border-radius: 16px;
-    background: var(--leaf-100);
+    background: var(--brand-100);
     font-size: 0.95rem;
     cursor: pointer;
 }
@@ -921,7 +921,7 @@ fieldset {
     width: 22px;
     height: 22px;
     margin: 1px 0 0;
-    accent-color: var(--leaf-700);
+    accent-color: var(--brand-700);
 }
 
 .b-consent small {
@@ -931,7 +931,7 @@ fieldset {
 }
 
 .b-panel:not(.b-panel-light) .b-consent small {
-    color: var(--leaf-200);
+    color: var(--brand-200);
 }
 
 .b-notice {
@@ -990,7 +990,7 @@ fieldset {
 
 .b-footer {
     background: var(--ink);
-    color: var(--leaf-200);
+    color: var(--brand-200);
     padding-top: 64px;
     padding-bottom: 32px;
 }
@@ -1007,7 +1007,7 @@ fieldset {
 }
 
 .b-footer .b-logo {
-    color: var(--leaf-200);
+    color: var(--brand-200);
 }
 
 .b-footer h2 {
@@ -1026,7 +1026,7 @@ fieldset {
 }
 
 .b-footer a {
-    color: var(--leaf-200);
+    color: var(--brand-200);
     text-decoration: none;
 }
 
@@ -1038,7 +1038,7 @@ fieldset {
 .b-footer-base {
     margin-top: 48px;
     padding-top: 20px;
-    border-top: 1px solid #2a3d33;
+    border-top: 1px solid #20384a;
     font-size: 0.85rem;
     display: flex;
     flex-wrap: wrap;
@@ -1102,8 +1102,8 @@ fieldset {
 }
 
 .b-stamp-done {
-    color: var(--leaf-700);
-    background: var(--leaf-100);
+    color: var(--brand-700);
+    background: var(--brand-100);
 }
 
 .b-stamp-in_progress {
@@ -1113,7 +1113,7 @@ fieldset {
 
 .b-stamp-not_started {
     color: var(--ink-soft);
-    background: var(--leaf-50);
+    background: var(--brand-50);
 }
 
 .b-tally {
@@ -1126,8 +1126,8 @@ fieldset {
     flex: 1 1 160px;
     padding: 20px 22px;
     border-radius: 22px;
-    background: var(--leaf-900);
-    color: var(--leaf-200);
+    background: var(--brand-900);
+    color: var(--brand-200);
 }
 
 .b-tally strong {
@@ -1159,7 +1159,7 @@ fieldset {
     font-style: italic;
     font-weight: 800;
     font-size: 1.8rem;
-    color: var(--leaf-500);
+    color: var(--brand-500);
     width: 40px;
 }
 
@@ -1170,7 +1170,7 @@ fieldset {
 }
 
 .b-issues a:hover {
-    color: var(--leaf-700);
+    color: var(--brand-700);
     text-decoration: underline;
 }
 
@@ -1183,8 +1183,8 @@ fieldset {
     font-size: 0.85rem;
     font-weight: 700;
     white-space: nowrap;
-    background: var(--leaf-100);
-    color: var(--leaf-900);
+    background: var(--brand-100);
+    color: var(--brand-900);
 }
 
 .b-status-in_progress {
@@ -1193,12 +1193,12 @@ fieldset {
 }
 
 .b-status-done {
-    background: var(--leaf-700);
+    background: var(--brand-700);
     color: var(--white);
 }
 
 .b-status-acknowledged {
-    background: var(--leaf-200);
+    background: var(--brand-200);
 }
 
 .b-office-card {
@@ -1270,8 +1270,8 @@ aside.b-form {
     min-height: 44px;
     padding: 0 18px;
     border-radius: var(--pill);
-    background: var(--leaf-200);
-    color: var(--leaf-900);
+    background: var(--brand-200);
+    color: var(--brand-900);
     font-weight: 700;
     text-decoration: none;
 }
@@ -1294,7 +1294,7 @@ aside.b-form {
 
 .b-panel .b-body,
 .b-panel .b-steps {
-    color: var(--leaf-200);
+    color: var(--brand-200);
 }
 
 .b-panel-light .b-body,

@@ -91,5 +91,5 @@ One line of reasoning for each choice made without asking.
 * USSD needs no session table because Africa's Talking sends the full path of answers on each request.
 * Inline styles are blocked by the CSP, so result bars are `<progress>` elements.
 * The campaign demo pages are in English only for now. The resident and office pages keep both languages.
-* The candidate's public sites (campaign and office) have their own stylesheet, `resources/css/brand.css`, with the candidate's colours and type (Fraunces and Manrope). The platform screens keep Archivo and Source Sans. A campaign is re-skinned by changing the tokens at the top of that file.
+* The candidate's public sites (campaign and office) have their own stylesheet, `resources/css/brand.css`, with the candidate's colours and type (Fraunces and Manrope). The sample candidate uses light blue. The platform screens keep Archivo and Source Sans. A campaign is re-skinned by changing the tokens at the top of that file.
 * The candidate photo is an illustration in the demo. A real campaign replaces `components/brand-portrait.blade.php` with its own photo.
